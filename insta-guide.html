@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍓 [루프랩] 텐퍼센트커피 × 잔망루피 인스타그램 크리에이터 제작 가이드</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --primary: #E1306C;
+      --primary-dark: #C21F56;
+      --primary-light: #FFF0F4;
+      --primary-border: #F5C2D3;
+      --coffee: #2C1E1A;
+      --coffee-muted: #5C4B45;
+      --bg: #FAF7F5;
+      --card-bg: #FFFFFF;
+      --border: #EFE5E1;
+      --text-main: #222222;
+      --text-sub: #666666;
+      --danger: #D93025;
+      --danger-bg: #FFF5F5;
+      --danger-border: #F8D0D0;
+      --ok: #137333;
+      --ok-bg: #EDF8F1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 14px 64px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Top Status Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-confirmed {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .pill-channel {
+      background: var(--coffee);
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #2C1E1A 0%, #4A252D 62%, #9A2449 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 34px 26px 30px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(44, 30, 26, 0.14);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 170px;
+      height: 170px;
+      background: radial-gradient(circle, rgba(255, 130, 169, 0.3) 0%, rgba(255, 130, 169, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-sub {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFE4EC;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Quick Summary Strip */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .quick-item {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 11px 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .quick-label {
+      font-size: 11.5px;
+      color: #FFD2E1;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .quick-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(44, 30, 26, 0.03);
+    }
+
+    .sec-eyebrow {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--coffee);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Core Highlight Box */
+    .core-box {
+      background: linear-gradient(180deg, #FFF3F7 0%, #FFFFFF 100%);
+      border: 2px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .core-box-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .core-box-text {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--coffee);
+    }
+
+    /* Emoji List */
+    .emoji-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .emoji-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .emoji-list .ic {
+      flex-shrink: 0;
+      font-size: 16px;
+      margin-top: 1px;
+    }
+
+    /* Workflow Timeline */
+    .workflow {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .wf-item {
+      display: flex;
+      gap: 14px;
+      position: relative;
+    }
+
+    .wf-item:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 34px;
+      bottom: -14px;
+      width: 2px;
+      background: #F3D4DF;
+    }
+
+    .wf-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wf-body {
+      flex: 1;
+      background: #FCF9F8;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 15px;
+    }
+
+    .wf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .wf-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--coffee);
+    }
+
+    .wf-date {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .wf-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    /* Field Visit & Cost Box */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .visit-card {
+      background: #FCF9F8;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 16px;
+    }
+
+    .visit-card.highlight {
+      background: var(--ok-bg);
+      border-color: #B7E4C7;
+    }
+
+    .visit-card h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--coffee);
+      margin-bottom: 6px;
+    }
+
+    .visit-card.highlight h4 {
+      color: var(--ok);
+    }
+
+    .visit-card p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .menu-mini {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .menu-chip {
+      background: #FFF9FA;
+      border: 1px solid #F6DAE3;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+
+    .menu-chip.main {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .menu-chip strong { display: block; font-size: 14px; }
+    .menu-chip span { font-size: 12.5px; opacity: 0.88; }
+
+    /* Type Guide Cards */
+    .type-block {
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      background: #FFFFFF;
+    }
+
+    .type-block:last-child { margin-bottom: 0; }
+
+    .type-block.featured {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #FFF5F8 0%, #FFFFFF 40%);
+    }
+
+    .type-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .type-badge {
+      background: var(--coffee);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .type-block.featured .type-badge {
+      background: var(--primary);
+    }
+
+    .type-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .type-name {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--coffee);
+      margin-bottom: 12px;
+    }
+
+    .step-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-line {
+      background: #FAF7F6;
+      border-left: 3.5px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 13px;
+      font-size: 13.8px;
+    }
+
+    .step-line strong {
+      color: var(--primary-dark);
+      margin-right: 4px;
+    }
+
+    .type-note {
+      margin-top: 10px;
+      font-size: 12.8px;
+      color: var(--coffee-muted);
+      background: #F6F1EE;
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+
+    /* Do & Don't */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .rule-box {
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 13.5px;
+    }
+
+    .rule-box.ok {
+      background: var(--ok-bg);
+      border: 1px solid #C2E7CF;
+    }
+
+    .rule-box.no {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+    }
+
+    .rule-box h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .rule-box.ok h4 { color: var(--ok); }
+    .rule-box.no h4 { color: var(--danger); }
+
+    .rule-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Copy Box */
+    .copy-wrap {
+      margin-bottom: 14px;
+    }
+
+    .copy-wrap:last-child { margin-bottom: 0; }
+
+    .copy-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--coffee);
+      margin-bottom: 6px;
+    }
+
+    .copy-box {
+      background: #FAF7F6;
+      border: 1.5px dashed #D8C5CC;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .copy-text {
+      font-size: 13.5px;
+      color: #222222;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover { background: var(--primary-dark); }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FCF9F8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: #888888;
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
+      .visit-grid, .rule-grid, .menu-mini { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <span class="pill-confirmed">🎉 참여 확정 크리에이터 전용 제작 가이드</span>
+      <span class="pill-channel">Instagram Reels</span>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-sub">TENPERCENT COFFEE × ZANMANG LOOPY · LOOPLAB</div>
+      <h1>🍓 텐퍼센트커피 × 잔망루피<br />인스타그램 릴스 제작 가이드</h1>
+      <p>
+        캠페인 참여 확정을 축하드립니다! 아래 가이드를 참고하여 출시일(12/22)에 맞춰 매력적인 릴스를 완성해 주세요.
+      </p>
+      <div class="quick-grid">
+        <div class="quick-item">
+          <div class="quick-label">출시 전 촬영</div>
+          <div class="quick-val">12/16~17 중 1일 (개별 조율)</div>
+        </div>
+        <div class="quick-item">
+          <div class="quick-label">초안 제출</div>
+          <div class="quick-val">12/18(금)까지</div>
+        </div>
+        <div class="quick-item">
+          <div class="quick-label">최종 업로드</div>
+          <div class="quick-val">12/22(화) 동시</div>
+        </div>
+        <div class="quick-item">
+          <div class="quick-label">음료 비용</div>
+          <div class="quick-val">본사 전액 제공</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 0. 필독 핵심 -->
+    <section class="card">
+      <div class="sec-eyebrow">00. Must Read</div>
+      <h2 class="sec-title">🚨 영상에서 가장 중요한 4가지 (필독!)</h2>
+      <div class="core-box">
+        <div class="core-box-label">💡 이번 캠페인 한 줄 핵심</div>
+        <div class="core-box-text">
+          "4,300원 딸기치즈폼라떼(스노우볼 비주얼) + 12/22~25 토핑 더블 옵션!"
+        </div>
+      </div>
+      <ul class="emoji-list">
+        <li>
+          <span class="ic">⏱️</span>
+          <span><strong>초반 0~2초 규칙 (가장 중요!):</strong> 영상 시작 후 2~3초 이내에 <strong>반드시 '딸기 음료(돔 뚜껑 여는 손 / 꽉 찬 딸기 돔 / 카운터 안 제조)'</strong>가 먼저 나와야 합니다. (굿즈 먼저 노출 X · 브랜드 이름은 영상 중후반에 노출)</span>
+        </li>
+        <li>
+          <span class="ic">🥤</span>
+          <span><strong>실물 노출만 허용:</strong> 잔망루피 리유저블 콜드컵과 포토카드 <strong>실물</strong>은 영상에 직접 노출해 주세요. 단, 잔망루피 캐릭터 일러스트/스티커 이미지는 직접 사용할 수 없습니다.</span>
+        </li>
+        <li>
+          <span class="ic">📢</span>
+          <span><strong>유료 광고 표시 필수:</strong> 영상 내 자막, 인스타그램 유료 파트너십 라벨, 설명글 최상단 <code>#광고</code>를 모두 빠짐없이 넣어주세요.</span>
+        </li>
+        <li>
+          <span class="ic">🔍</span>
+          <span><strong>업로드 전 2회 검수 필수:</strong> 루프랩 담당자의 최종 승인 없이 선업로드할 수 없습니다.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 1. 현장 방문 및 주문·비용 가이드 -->
+    <section class="card">
+      <div class="sec-eyebrow">01. Field Visit & Cost</div>
+      <h2 class="sec-title">🏪 현장 방문 · 주문 및 비용 처리 가이드</h2>
+      <div class="visit-grid">
+        <div class="visit-card highlight">
+          <h4>💳 음료 구매 비용 (별도 결제·청구 없음)</h4>
+          <p>
+            인스타그램 크리에이터는 출시 전 직영점 촬영으로 진행되며, <strong>촬영용 콜라보 음료 4종과 콜드컵·포토카드 실물은 본사에서 미리 준비해 제공</strong>합니다.<br />
+            ※ 별도 결제나 영수증 청구 절차가 필요 없습니다.
+          </p>
+        </div>
+        <div class="visit-card">
+          <h4>📍 현장 방문 및 촬영 매너</h4>
+          <p>
+            • 배정된 직영점(압구정역점 / 여의도역점 / 부산 본사)에 약속된 시간에 도착해 <strong>"루프랩 크리에이터 촬영 방문"</strong>임을 말씀해 주세요.<br />
+            • 피크타임(<strong>11:30~15:00</strong>) 촬영 불가<br />
+            • 직원 얼굴은 <strong>본인 사전 동의</strong> 시에만 촬영
+          </p>
+        </div>
+      </div>
+
+      <div style="font-size: 13.5px; font-weight: 800; color: var(--coffee); margin-top: 6px;">🍓 콜라보 딸기 신메뉴 4종 (12/22 화 출시)</div>
+      <div class="menu-mini">
+        <div class="menu-chip main">
+          <strong>[주력] 딸기치즈폼라떼 · 4,300원</strong>
+          <span>동결건조 딸기가 돔 뚜껑에 붙어 스노우볼 비주얼</span>
+        </div>
+        <div class="menu-chip">
+          <strong>라이트딸기리치스파클링 · 3,900원</strong>
+          <span>상큼하고 가볍게 즐기는 딸기 리치 스파클링</span>
+        </div>
+        <div class="menu-chip">
+          <strong>딸기초코쉐이크 · 4,800원</strong>
+          <span>달콤한 딸기와 진한 초코의 조합</span>
+        </div>
+        <div class="menu-chip">
+          <strong>딸기바나나스무디 · 4,800원</strong>
+          <span>부드럽고 진한 딸기 바나나 스무디</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 전체 진행 일정 -->
+    <section class="card">
+      <div class="sec-eyebrow">02. Schedule</div>
+      <h2 class="sec-title">🗓️ 전체 진행 프로세스 및 일정</h2>
+      <ul class="workflow">
+        <li class="wf-item">
+          <div class="wf-num">01</div>
+          <div class="wf-body">
+            <div class="wf-head">
+              <span class="wf-title">지정 직영점 출시 전 촬영</span>
+              <span class="wf-date">12/16(수) ~ 12/17(목) 중 1일</span>
+            </div>
+            <p class="wf-desc">사전 조율된 시간(피크타임 11:30~15:00 제외)에 방문 촬영 · 촬영 당일 현장 인증샷 1장 담당자 전달</p>
+          </div>
+        </li>
+        <li class="wf-item">
+          <div class="wf-num">02</div>
+          <div class="wf-body">
+            <div class="wf-head">
+              <span class="wf-title">영상 초안 제출 및 1차 검수</span>
+              <span class="wf-date">12/18(금) ~ 12/19(토)</span>
+            </div>
+            <p class="wf-desc">편집 완료된 초안(MP4)을 담당자 채널로 제출 → 루프랩 조건 문구·광고 표시 1차 검수 및 수정 의견 회신</p>
+          </div>
+        </li>
+        <li class="wf-item">
+          <div class="wf-num">03</div>
+          <div class="wf-body">
+            <div class="wf-head">
+              <span class="wf-title">수정본 재검수 및 최종 업로드 승인</span>
+              <span class="wf-date">12/20(일) ~ 12/21(월)</span>
+            </div>
+            <p class="wf-desc">수정 사항 반영본 최종 검수 완료 후 업로드 승인 및 정확한 업로드 시간 공지</p>
+          </div>
+        </li>
+        <li class="wf-item">
+          <div class="wf-num">04</div>
+          <div class="wf-body">
+            <div class="wf-head">
+              <span class="wf-title">인스타그램 릴스 최종 업로드</span>
+              <span class="wf-date">12/22(화) 출시일 동시 공개</span>
+            </div>
+            <p class="wf-desc">최종 승인된 영상만 공지된 시간에 업로드 후 게시물 링크(URL) 전달</p>
+          </div>
+        </li>
+        <li class="wf-item">
+          <div class="wf-num">05</div>
+          <div class="wf-body">
+            <div class="wf-head">
+              <span class="wf-title">릴스 인사이트 캡처 제출</span>
+              <span class="wf-date">업로드 후 7일 차 / 30일 차</span>
+            </div>
+            <p class="wf-desc">조회수, 좋아요, 댓글, <strong>저장, 공유</strong>가 보이는 릴스 인사이트 화면을 캡처해 전달</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. 유형별 촬영 가이드 -->
+    <section class="card">
+      <div class="sec-eyebrow">03. Content Guides by Type</div>
+      <h2 class="sec-title">🎬 유형별 상세 촬영 가이드 (배정받은 유형 확인)</h2>
+      <p style="font-size: 13.5px; color: var(--text-sub); margin-top: -8px; margin-bottom: 16px;">
+        * 대사와 말투는 크리에이터님의 평소 스타일대로 자연스럽게 녹여주세요. 단, <strong>초반 0~3초 화면 규칙과 필수 자막·흐름</strong>은 꼭 지켜주세요!
+      </p>
+
+      <!-- 유형 1 -->
+      <div class="type-block">
+        <div class="type-top">
+          <span class="type-badge">유형 1</span>
+          <span class="type-tag">신메뉴 리뷰 · 최애 픽</span>
+        </div>
+        <div class="type-name">요즘 핫한 신상 딸기음료 리뷰</div>
+        <div class="step-row">
+          <div class="step-line"><strong>0~3초 (오프닝):</strong> 손으로 돔 뚜껑을 여는 클로즈업 + 딸기 스노우볼 비주얼 + 자막 <code>12/22 출시</code></div>
+          <div class="step-line"><strong>본론:</strong> 딸기치즈폼라떼 첫 모금 리얼 반응 + 콜라보 딸기 신메뉴 4종 중 나만의 최애 픽 소개</div>
+          <div class="step-line"><strong>엔딩:</strong> 시청자 참여 질문(<code>너의 픽은?</code>) + 콜드컵 구매 조건 & 토핑 더블 옵션 기간(12/22~25) 한 줄 정리</div>
+        </div>
+      </div>
+
+      <!-- 유형 2 -->
+      <div class="type-block">
+        <div class="type-top">
+          <span class="type-badge">유형 2</span>
+          <span class="type-tag">공유 유도 · 토핑 챌린지</span>
+        </div>
+        <div class="type-name">딸기 토핑으로 돔 꽉 채우기 챌린지</div>
+        <div class="step-row">
+          <div class="step-line"><strong>0~1초 (완성 먼저):</strong> 딸기 토핑이 꽉 찬 돔 완성 컷 + 자막 <code>딸친자 친구 있으면 공유해</code> <em>(※ '딸친자' 자막은 첫 장면에만 사용!)</em></div>
+          <div class="step-line"><strong>1~3초 (도전 질문):</strong> 토핑 더블 옵션 주문 장면 + 자막 <code>돔 위까지 꽉 채워 주실 수 있나요?</code></div>
+          <div class="step-line"><strong>본론 (과정+규칙):</strong> 빨대 구멍으로 한 숟갈씩 쌓이는 과정 + 규칙 자막 <code>뚜껑 닫고 돔 끝까지 꽉 차야 인정</code></div>
+          <div class="step-line"><strong>엔딩 (결론+반응):</strong> 가격·기간 자막(<code>딸기치즈폼라떼 4,300원 / 토핑 더블 12/25까지</code>) + 포토카드 실물 0.5~1초 노출 + 돔 꽉 채운 첫 모금 반응</div>
+        </div>
+        <div class="type-note">💡 토핑 더블 옵션(12/22~25) 이후 추가 시 1회 600원입니다.</div>
+      </div>
+
+      <!-- 유형 3 -->
+      <div class="type-block featured">
+        <div class="type-top">
+          <span class="type-badge">유형 3</span>
+          <span class="type-tag">★ 인스타 핵심 · 서울 압구정역점 전용</span>
+        </div>
+        <div class="type-name">텐퍼센트커피 1일 알바 체험</div>
+        <div class="step-row">
+          <div class="step-line"><strong>0~3초 (오프닝):</strong> 카운터 안 제조 공간 컷 + 자막 <code>딸기음료 1일 알바 해 봤다</code></div>
+          <div class="step-line"><strong>본론 (번호 꿀팁):</strong> 실제 직원이 알려주는 토핑 꿀팁을 번호(1, 2, 3...)로 직접 만들기 + <code>꼭 저장</code> 자막</div>
+          <div class="step-line"><strong>엔딩 (추천 조합):</strong> 직원 추천 조합 & 가격(4,300원) 안내 + 컵·포토카드 실물 노출</div>
+        </div>
+        <div class="type-note">
+          ⚠️ <strong>유형 3 필수 준수:</strong> 실제 알바생이 아닌 <strong>'1일 체험'</strong>임을 영상 내에서 반드시 밝혀야 합니다. 카운터 안 촬영 및 본사 바이저 배석은 사전 협조 완료된 일정으로만 진행합니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 필수 문구 및 해시태그 -->
+    <section class="card">
+      <div class="sec-eyebrow">04. Caption & Hashtags</div>
+      <h2 class="sec-title">📢 필수 설명글 · 해시태그 & 광고 표기</h2>
+      <p style="font-size: 13.5px; color: var(--text-sub); margin-top: -8px; margin-bottom: 14px;">
+        아래 공통 설명글과 필수 해시태그는 복사 버튼을 눌러 그대로 사용해 주세요. (상단에 크리에이터님만의 한 줄 코멘트 추가 가능)
+      </p>
+
+      <div class="copy-wrap">
+        <div class="copy-label">1) 공통 필수 설명글 (출시일·토핑 더블·굿즈 조건 포함)</div>
+        <div class="copy-box">
+          <div class="copy-text" id="copyCaption">#광고 12/22(화) 출시! 🍓
+12/22~25 토핑 더블 옵션 · 루피 리유저블 콜드컵 2,900원 (12/22 오후 1시부터 매장 카운터, 콜라보 음료 구매 고객 대상, 소진 시 종료) · 포토카드는 콜라보 음료 구매 시 선착순 증정!
+딸기 좋아하는 친구에게 알려주기 👇</div>
+          <button type="button" class="copy-btn" onclick="copyText('copyCaption', this)">복사</button>
+        </div>
+      </div>
+
+      <div class="copy-wrap">
+        <div class="copy-label">2) 필수 해시태그</div>
+        <div class="copy-box">
+          <div class="copy-text" id="copyTags">#광고 #텐퍼센트커피 #잔망루피 #딸기치즈폼라떼 #딸친자 #텐퍼센트커피신메뉴 #겨울딸기음료</div>
+          <button type="button" class="copy-btn" onclick="copyText('copyTags', this)">복사</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; font-size: 13.5px; color: var(--coffee-muted); background: #FCF9F8; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;">
+        <strong>📌 유료 광고 3중 표기 체크:</strong><br />
+        ① 영상 내 <code>#광고</code> 또는 <code>유료광고포함</code> 자막 삽입 &nbsp; ② 설명글 최상단 <code>#광고</code> 기재 &nbsp; ③ 인스타그램 업로드 시 <strong>유료 파트너십 라벨</strong> 활성화
+      </div>
+    </section>
+
+    <!-- 5. 촬영·편집 OK vs 금지 -->
+    <section class="card">
+      <div class="sec-eyebrow">05. Do's & Don'ts</div>
+      <h2 class="sec-title">⚠️ 촬영·편집 필수 준수 및 금지 사항</h2>
+      <div class="rule-grid">
+        <div class="rule-box ok">
+          <h4>✅ 이렇게 찍어주세요 (OK)</h4>
+          <ul>
+            <li><strong>첫 장면은 딸기 음료</strong>로 시작 (브랜드명은 중후반 자막·설명글에 노출)</li>
+            <li>컵과 포토카드 <strong>실물</strong> 화면에 직접 노출</li>
+            <li>출시 첫 주 표현은 <strong>'요즘 핫한', '신상'</strong>으로 자연스럽게</li>
+            <li>상업적 이용 가능 음원 사용 & 컵 로고 <strong>좌우 반전</strong> 체크</li>
+            <li>음료는 맛있게 마시는 장면으로 마무리</li>
+          </ul>
+        </div>
+        <div class="rule-box no">
+          <h4>❌ 절대 금지 (수정·재촬영 사유)</h4>
+          <ul>
+            <li>음료를 버리거나 남기는 장면</li>
+            <li>잔망루피 <strong>캐릭터 이미지·스티커 직접 사용</strong> (실물만 허용)</li>
+            <li>알바생이 아닌데 알바생이라고 소개 (1일 체험 명시)</li>
+            <li>동의 없는 직원 얼굴 노출</li>
+            <li>'난리난', '무료·공짜' 등 과장 표현 및 타 브랜드 비하</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 초안 제출 전 체크리스트 -->
+    <section class="card">
+      <div class="sec-eyebrow">06. Final Checklist</div>
+      <h2 class="sec-title">✅ 초안 제출 전 최종 체크리스트</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" /><span>영상 첫 0~3초가 <strong>딸기 음료</strong>로 시작하나요? (굿즈·얼굴 인사 첫 컷 제외)</span></li>
+        <li><input type="checkbox" /><span>배정받은 유형(1·2·3)의 필수 구성과 자막을 지켰나요? <em>(유형 2: '딸친자'는 첫 장면에만 / 유형 3: '1일 체험' 명시)</em></span></li>
+        <li><input type="checkbox" /><span><strong>콜드컵과 포토카드 실물</strong>이 화면에 노출되었나요? (캐릭터 이미지 직접 삽입 X)</span></li>
+        <li><input type="checkbox" /><span>음료 버리기/남기기, 동의 없는 직원 얼굴, 과장 표현('난리난'), 타 브랜드 비하가 없나요?</span></li>
+        <li><input type="checkbox" /><span>컵 로고와 자막에 <strong>좌우 반전 및 오탈자</strong>가 없나요?</span></li>
+        <li><input type="checkbox" /><span>공통 설명글(출시일·토핑 더블 기간·콜드컵 2,900원 조건·포토카드)과 <strong>유료 광고 표시</strong>가 모두 들어갔나요?</span></li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      촬영 현장 이슈 · 초안 제출 · 일정 문의: <strong>루프랩 담당자 DM / 안내된 연락처</strong><br />
+      본 문서는 텐퍼센트커피 × 잔망루피 캠페인 참여 확정 크리에이터 전용 가이드입니다. 무단 배포 및 복제를 금합니다.<br />
+      © 2026 LoopLab Inc. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.innerText;
+        btn.innerText = "복사 완료!";
+        setTimeout(() => { btn.innerText = prev; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
